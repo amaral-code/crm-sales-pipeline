@@ -1,0 +1,5 @@
+# Dados ficam fora do repositório (baixe do Kaggle, veja data/README.md)
+data/*.csv
+data/*.db
+__pycache__/
+.ipynb_checkpoints/
