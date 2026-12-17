@@ -54,3 +54,22 @@ FROM vw_opportunities
 WHERE is_closed = 1
 GROUP BY faixa_ciclo
 ORDER BY faixa_ciclo;
+
+-- 5. Ciclo mediano de ganhos e perdas, em dias.
+--    A média engana aqui: poucas perdas longas puxam a média das perdas para
+--    cima. O SQLite não tem MEDIAN, então pego o valor do meio de cada grupo.
+WITH ordenado AS (
+    SELECT CASE WHEN is_won = 1 THEN 'ganho' ELSE 'perda' END   AS desfecho,
+           cycle_days,
+           ROW_NUMBER() OVER (PARTITION BY is_won ORDER BY cycle_days) AS pos,
+           COUNT(*)     OVER (PARTITION BY is_won)                     AS n
+    FROM vw_opportunities
+    WHERE is_closed = 1
+)
+SELECT desfecho,
+       AVG(cycle_days) AS ciclo_mediano_dias,
+       MAX(n)          AS negocios
+FROM ordenado
+WHERE pos IN ((n + 1) / 2, (n + 2) / 2)
+GROUP BY desfecho
+ORDER BY desfecho;
