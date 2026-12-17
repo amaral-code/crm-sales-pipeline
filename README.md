@@ -82,6 +82,8 @@ python scripts/load_data.py
 jupyter notebook notebooks/analise_pipeline.ipynb
 ```
 
+O notebook também está publicado no Kaggle, rodando direto sobre o dataset: [Pipeline de vendas B2B: SQL, testes e previsão](https://www.kaggle.com/code/alphacreditengine/pipeline-de-vendas-b2b-sql-testes-e-previs-o). Essa versão é gerada a partir do notebook deste repositório por `python scripts/build_kaggle_notebook.py`, que transforma cada arquivo SQL em uma célula; as duas mostram os mesmos números.
+
 As consultas em `sql/` usam SQLite e podem ser abertas em qualquer cliente SQL (DBeaver, por exemplo), apontando para `data/crm.db`. O passo a passo do painel em Power BI, com as medidas DAX, está em [`dashboard/guia_power_bi.md`](dashboard/guia_power_bi.md).
 
 ## Estrutura
@@ -96,8 +98,11 @@ crm-sales-pipeline/
 │   ├── 04_sales_team.sql        vendedores, gerentes e escritórios
 │   ├── 05_products_accounts.sql produtos, preço, setores e contas
 │   └── 06_pipeline_forecast.sql cenários de previsão e idade do pipeline
-├── scripts/load_data.py         carga e limpeza dos CSVs
+├── scripts/
+│   ├── load_data.py             carga e limpeza dos CSVs
+│   └── build_kaggle_notebook.py gera a versão do notebook para o Kaggle
 ├── notebooks/analise_pipeline.ipynb
+├── kaggle/analise_pipeline_kaggle.ipynb
 ├── dashboard/guia_power_bi.md
 └── images/                      gráficos usados neste README
 ```
